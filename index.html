@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inés Poggio · A Collection of Curiosities</title>
+  <meta name="claude:search" content="An interactive portfolio homepage designed as a surreal art installation: translucent everyday objects hang from fine threads in a cloud-painted exhibition room and sway gently as you scroll and move the cursor. Hovering an object shows a museum-style label, and a Project Index view lists every project. Similar to an online exhibition or an artistic mobile.">
+  <meta name="description" content="A Collection of Curiosities. Between hands, minds and machines. The portfolio of Inés Poggio, a curious mind working somewhere between art, science, technology and human creativity.">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- Link previews. When the site has its final address, add it in front of
+       the image path, e.g. https://inespoggio.com/assets/share/preview.jpg,
+       and add <meta property="og:url" content="https://…/"> (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inés Poggio · A Collection of Curiosities">
+  <meta property="og:title" content="Inés Poggio · A Collection of Curiosities">
+  <meta property="og:description" content="A Collection of Curiosities. Between hands, minds and machines. The portfolio of Inés Poggio, a curious mind working somewhere between art, science, technology and human creativity.">
+  <meta property="og:image" content="assets/share/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Collection of Curiosities: glass objects hanging from fine threads in a painted sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inés Poggio · A Collection of Curiosities">
+  <meta name="twitter:description" content="A Collection of Curiosities. Between hands, minds and machines. The portfolio of Inés Poggio, a curious mind working somewhere between art, science, technology and human creativity.">
+  <meta name="twitter:image" content="assets/share/preview.jpg">
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/backgrounds/cloud-room.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#index">Skip to the project index</a>
+
+  <!-- The painted cloud room. Fixed behind everything; it drifts slowly as you scroll. -->
+  <div class="room" aria-hidden="true"><div class="room__img"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <a class="wordmark" href="#top">Inés Poggio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#top" data-view="exhibition">Exhibition</a>
+      <a href="#index" data-view="index">Project Index</a>
+      <a href="about.html">About</a>
+      <a href="#connect">Let's connect</a>
+    </nav>
+  </header>
+
+  <main id="top" class="exhibition">
+    <!-- Opening text. Objects are hung around it by script.js -->
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="intro__name">Inés Poggio</p>
+      <h1 id="intro-title" class="intro__title">A Collection<br>of Curiosities</h1>
+      <p class="intro__line">Between hands, minds and machines.</p>
+      <p class="intro__scroll"><span class="intro__wire" aria-hidden="true"></span>Scroll slowly to explore the collection</p>
+    </section>
+
+    <!-- The suspended objects are generated from projects.js into this list -->
+    <h2 class="visually-hidden">The collection</h2>
+    <ul class="stage" id="stage"></ul>
+
+    <!-- The floor of the room: Let's connect (the About page is about.html) -->
+    <footer class="closing" id="closing">
+      <div class="closing__col" id="connect">
+        <p class="closing__kicker">Let's connect</p>
+        <h2 class="closing__h">Ideas are better shared.</h2>
+        <p>Always curious to meet new people, exchange ideas and explore unexpected connections.</p>
+        <ul class="social"><li><a href="https://www.linkedin.com/in/inespoggio/" target="_blank" rel="noopener" aria-label="Inés Poggio on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.6" y="10" width="2.2" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.35" fill="currentColor"/><path d="M11 10h2.1v1.1c.4-.7 1.3-1.3 2.6-1.3 2.2 0 2.9 1.4 2.9 3.4v4.3h-2.2v-3.9c0-1-.2-1.9-1.3-1.9s-1.9.8-1.9 2v3.8H11z" fill="currentColor"/></svg><span>LinkedIn</span></a></li><li><a href="https://www.instagram.com/ines_poggio/" target="_blank" rel="noopener" aria-label="Inés Poggio on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a></li></ul>
+      </div>
+    </footer>
+  </main>
+
+  <!-- INDEX VIEW: a clean editorial list for reviewers. Opened with #index -->
+  <section class="index" id="project-index" aria-labelledby="index-title" hidden>
+    <div class="index__inner">
+      <div class="index__head">
+        <h2 id="index-title" class="index__title">Project Index</h2>
+        <a class="index__back" href="#top">← Back to the exhibition</a>
+      </div>
+      <ol class="index__list" id="index-list"></ol>
+    </div>
+  </section>
+
+  <noscript>
+    <p class="noscript">This exhibition needs JavaScript to hang the objects. The full project list will be available on the Project Index page.</p>
+  </noscript>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

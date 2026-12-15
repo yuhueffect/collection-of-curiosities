@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project · Inés Poggio</title>
+  <meta name="claude:search" content="An editorial project page from the Collection of Curiosities portfolio: a large title over a painted sky, then the project's question, concept, making, outcome and reflection set in serif type, with image frames and a link to the next project in the collection.">
+  <meta name="description" content="A project from A Collection of Curiosities, the portfolio of Inés Poggio. Between hands, minds and machines.">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon-32.png" type="image/png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- Link previews. When the site has its final address, add it in front of
+       the image path, e.g. https://inespoggio.com/assets/share/preview.jpg,
+       and add <meta property="og:url" content="https://…/"> (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Inés Poggio · A Collection of Curiosities">
+  <meta property="og:title" content="Inés Poggio · A Collection of Curiosities">
+  <meta property="og:description" content="A project from A Collection of Curiosities, the portfolio of Inés Poggio. Between hands, minds and machines.">
+  <meta property="og:image" content="../assets/share/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Collection of Curiosities: glass objects hanging from fine threads in a painted sky">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inés Poggio · A Collection of Curiosities">
+  <meta name="twitter:description" content="A project from A Collection of Curiosities, the portfolio of Inés Poggio. Between hands, minds and machines.">
+  <meta name="twitter:image" content="../assets/share/preview.jpg">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="pp-body">
+  <!--
+    PROJECT PAGE TEMPLATE
+    One file serves every project: project.html?id=<project id>.
+    All text and images come from projects.js (see the "page" field).
+  -->
+  <a class="skip" href="#pp-main">Skip to the project</a>
+  <div class="room" aria-hidden="true"><div class="room__img pp-room"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-head">
+    <a class="wordmark" href="../index.html">Inés Poggio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html">Exhibition</a>
+      <a href="../index.html#index">Project Index</a>
+      <a href="../about.html">About</a>
+      <a href="../about.html#connect">Let's connect</a>
+    </nav>
+  </header>
+
+  <main id="pp-main" class="pp">
+    <section class="pp-hero">
+      <div class="pp-hero__text">
+        <p class="pp-hero__cat" id="pp-cat"></p>
+        <h1 class="pp-hero__title" id="pp-title">Project</h1>
+        <p class="pp-hero__tag" id="pp-tag"></p>
+        <dl class="pp-meta" id="pp-meta"></dl>
+        <p class="pp-cta" id="pp-cta" hidden></p>
+      </div>
+      <div class="pp-hero__obj" id="pp-obj" hidden>
+        <span class="pp-hero__thread" aria-hidden="true"></span>
+        <img id="pp-img" alt="">
+      </div>
+    </section>
+
+    <div class="pp-sheet">
+      <figure class="pp-cover" id="pp-cover" hidden><img id="pp-cover-img" alt=""></figure>
+      <div class="pp-story" id="pp-story"></div>
+      <div class="pp-extra" id="pp-extra"></div>
+      <nav class="pp-next" aria-label="More projects">
+        <a class="pp-back" id="pp-back" href="../index.html">← Back to the exhibition</a>
+        <a class="pp-nextlink" id="pp-next" href="../index.html#index"></a>
+      </nav>
+    </div>
+  </main>
+
+  <script src="../projects.js"></script>
+  <script>
+  {
+    const em = s => s.replace(/\*([^*]+)\*/g, "<em>$1</em>"); // *text* = italics
+    const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const all = window.PROJECTS || [];
+    const id = new URLSearchParams(location.search).get("id");
+    const i = all.findIndex(x => x.id === id);
+    const p = all[i];
+    const $ = s => document.getElementById(s);
+    const drafts = window.SHOW_DRAFT_MARKERS;
+
+    if (!p) {
+      $("pp-title").textContent = "Project not found";
+      $("pp-tag").textContent = "Return to the exhibition to choose another object.";
+    } else {
+      const page = p.page || {};
+      document.title = p.title + " · Inés Poggio";
+      $("pp-title").textContent = p.title;
+      $("pp-cat").innerHTML = esc(p.category) + (drafts && !p.confirmed ? ' <span class="label__draft">draft</span>' : "") + (p.badge ? ' <span class="badge">' + esc(p.badge) + "</span>" : "");
+      $("pp-tag").textContent = page.tagline || "";
+      if (page.cta) { $("pp-cta").hidden = false; $("pp-cta").innerHTML = '<a href="' + esc(page.cta.url) + '" target="_blank" rel="noopener">' + esc(page.cta.label) + " ↗</a>"; }
+      $("pp-meta").innerHTML = (page.meta || []).map(m => "<div><dt>" + esc(m.label) + "</dt><dd>" + esc(m.value) + "</dd></div>").join("");
+
+      // the object hangs beside the title when the project has one
+      if (p.image) {
+        $("pp-obj").hidden = false;
+        $("pp-img").src = "../" + p.image;
+        $("pp-img").alt = p.alt || "";
+      }
+
+      // images and videos
+      const video = v => '<figure class="pp-fig pp-video' + (v.vertical ? " pp-video--vertical" : "") + '">' +
+        '<video ' + (v.loop ? 'autoplay muted loop' : 'controls') + ' playsinline preload="' + (v.loop ? 'auto' : 'none') + '"' + (v.poster ? ' poster="../' + esc(v.poster) + '"' : "") + '>' +
+        '<source src="../' + esc(v.src) + '" type="video/mp4"></video>' +
+        (v.caption ? "<figcaption>" + esc(v.caption) + "</figcaption>" : "") + "</figure>";
+      const images = (items, cols, ratio, caption, style) => '<div class="pp-gallery pp-gallery--' + (cols || 2) + (ratio ? " pp-gallery--crop" : "") + (style ? " pp-gallery--" + esc(style) : "") + '"' +
+        (ratio ? ' style="--ratio:' + esc(ratio) + '"' : "") + ">" + items.map(im =>
+          '<figure class="pp-fig' + (im.wide ? " pp-fig--wide" : "") + (im.tall ? " pp-fig--tall" : "") + (im.narrow ? " pp-fig--narrow" : "") + (im.small ? " pp-fig--small" : "") + '">' + (im.link ? '<a href="' + esc(im.link) + '" target="_blank" rel="noopener">' : "") + '<img src="../' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy">' + (im.link ? "</a>" : "") +
+          (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>").join("") +
+        (caption ? '<p class="pp-gallery__cap">' + esc(caption) + "</p>" : "") + "</div>";
+      const videos = m => '<div class="pp-gallery pp-gallery--' + (m.columns || 3) + '">' + (m.items || []).map(video).join("") + "</div>";
+      // YouTube: privacy-enhanced embed, always with a plain link underneath
+      const youtube = m => {
+        const id = (String(m.url).match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
+        if (!id) return "";
+        return '<figure class="pp-fig pp-yt"><div class="pp-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="' + esc(m.caption || "Video") + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+          '<figcaption>' + esc(m.caption || "") + ' · <a href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></figcaption></figure>';
+      };
+      // Carousel: a native horizontal scroller (swipe, trackpad, arrows, buttons)
+      const carousel = m => {
+        const n = (m.items || []).length;
+        return '<div class="pp-car" role="region" aria-roledescription="carousel" aria-label="Slides">' +
+          '<div class="pp-car__track" tabindex="0">' + m.items.map((im, k) =>
+            '<figure class="pp-car__slide" aria-label="' + (k + 1) + " / " + n + '"><img src="../' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy"></figure>').join("") + "</div>" +
+          '<div class="pp-car__bar"><button type="button" class="pp-car__btn" data-dir="-1" aria-label="Previous slide">←</button>' +
+          '<span class="pp-car__count" aria-live="polite">1 / ' + n + '</span>' +
+          '<button type="button" class="pp-car__btn" data-dir="1" aria-label="Next slide">→</button></div></div>';
+      };
+      // Panorama: a very wide image you scroll sideways
+      const panorama = m => '<figure class="pp-fig pp-pano"><div class="pp-pano__track" tabindex="0" role="region" aria-label="' + esc(m.alt) + '">' +
+        '<img src="../' + esc(m.src) + '" alt="' + esc(m.alt) + '" loading="lazy"></div>' +
+        (m.caption ? "<figcaption>" + esc(m.caption) + (m.link ? ' <a href="' + esc(m.link) + '" target="_blank" rel="noopener">Open ↗</a>' : "") + "</figcaption>" : "") + "</figure>";
+      const media = list => '<div class="pp-media">' + list.map(m => m.type === "video" ? video(m) : m.type === "videos" ? videos(m) : m.type === "youtube" ? youtube(m) : m.type === "carousel" ? carousel(m) : m.type === "panorama" ? panorama(m) : images(m.items || [], m.columns, m.ratio, m.caption, m.style)).join("") + "</div>";
+
+      if (page.cover) {
+        const c = $("pp-cover");
+        c.hidden = false;
+        if (page.cover.video) c.outerHTML = '<div class="pp-cover">' + video({ src: page.cover.video, poster: page.cover.poster, caption: page.cover.caption }) + "</div>";
+        else { $("pp-cover-img").src = "../" + page.cover.src; $("pp-cover-img").alt = page.cover.alt || ""; }
+      }
+
+      // gallery: real images, or labelled empty frames while there are none
+      const gallery = () => {
+        const g = page.gallery || [];
+        if (g.length) return images(g, 2, page.galleryRatio || "4/5");
+        if (!drafts) return "";
+        return '<div class="pp-gallery pp-gallery--empty" aria-hidden="true">' +
+          ["Image to come", "Image to come", "Image to come"].map((t, k) =>
+            '<figure class="pp-fig pp-fig--slot' + '"><span>' + t + "</span></figure>").join("") + "</div>";
+      };
+
+      const sections = page.sections || [];
+      let usedGallery = false;
+      $("pp-story").innerHTML = sections.length ? sections.map(s => {
+        let html;
+        if (s.style === "statement") {
+          html = '<section class="pp-statement"><h2 class="pp-kicker">' + esc(s.heading) + "</h2><p>" + em(esc(s.text)) + "</p></section>";
+        } else if (s.style === "quote") {
+          html = '<section class="pp-quote"><span class="pp-quote__thread" aria-hidden="true"></span><h2 class="pp-kicker">' + esc(s.heading) + "</h2><blockquote><p>" + em(esc(s.text)) + "</p></blockquote></section>";
+        } else {
+          html = '<section class="pp-row"><h2 class="pp-kicker">' + esc(s.heading) + '</h2><p class="pp-row__text">' + em(esc(s.text)) + "</p></section>";
+        }
+        if (s.media) html += media(s.media);
+        if (s.gallery) { usedGallery = true; html += gallery(); }
+        return html;
+      }).join("") + (usedGallery || !(page.gallery || []).length && sections.some(s => s.media) ? "" : gallery())
+      : '<section class="pp-row"><h2 class="pp-kicker">In progress</h2><p class="pp-row__text">The story of this project is being written. Text, images and credits will be added here.</p></section>';
+
+      const list = (title, arr, fn) => arr && arr.length ? '<section class="pp-row pp-row--small"><h2 class="pp-kicker">' + title + '</h2><ul class="pp-list">' + arr.map(fn).join("") + "</ul></section>" : "";
+      $("pp-extra").innerHTML =
+        list("Credits", page.credits, c => "<li><span>" + esc(c.label) + "</span> " + esc(c.value) + "</li>") +
+        list("Links", page.links, l => '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + " ↗</a></li>");
+
+      // wire up carousels
+      document.querySelectorAll(".pp-car").forEach(car => {
+        const track = car.querySelector(".pp-car__track");
+        const slides = [...track.children];
+        const count = car.querySelector(".pp-car__count");
+        const current = () => { const x = track.scrollLeft; let best = 0, d = 1e9; slides.forEach((s, k) => { const dd = Math.abs(s.offsetLeft - track.offsetLeft - x); if (dd < d) { d = dd; best = k; } }); return best; };
+        const go = k => { k = Math.max(0, Math.min(slides.length - 1, k)); track.scrollTo({ left: slides[k].offsetLeft - track.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+        car.querySelectorAll(".pp-car__btn").forEach(b => b.addEventListener("click", () => go(current() + Number(b.dataset.dir))));
+        track.addEventListener("keydown", e => { if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); } if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); } });
+        let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => { count.textContent = (current() + 1) + " / " + slides.length; }, 60); }, { passive: true });
+      });
+
+      // next project in the collection
+      const n = all[(i + 1) % all.length];
+      $("pp-next").href = "../" + n.url;
+      $("pp-next").innerHTML = '<span class="pp-kicker">Next in the collection</span><span class="pp-nextlink__title">' + esc(n.title) + " →</span>";
+
+      $("pp-back").href = "../index.html" + (p.hang === false || !p.image ? "#index" : "#obj-" + p.id);
+    }
+
+    // Return to the exact spot in the exhibition when we came from it
+    $("pp-back").addEventListener("click", (e) => {
+      let fromSite = false;
+      try { fromSite = document.referrer && new URL(document.referrer).pathname.replace(/[^/]*$/, "") === new URL("../", location.href).pathname; } catch (err) {}
+      if (fromSite && history.length > 1) { e.preventDefault(); history.back(); }
+    });
+  }
+  </script>
+</body>
+</html>
