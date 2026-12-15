@@ -105,7 +105,7 @@
 
       // images and videos
       const video = v => '<figure class="pp-fig pp-video' + (v.vertical ? " pp-video--vertical" : "") + '">' +
-        '<video ' + (v.loop ? 'autoplay muted loop' : 'controls') + ' playsinline preload="' + (v.loop ? 'auto' : 'none') + '"' + (v.poster ? ' poster="../' + esc(v.poster) + '"' : "") + '>' +
+        '<video ' + (v.loop ? 'autoplay muted loop' : 'controls') + ' playsinline preload="' + (v.loop ? 'auto' : 'metadata') + '"' + (v.poster ? ' poster="../' + esc(v.poster) + '"' : "") + '>' +
         '<source src="../' + esc(v.src) + '" type="video/mp4"></video>' +
         (v.caption ? "<figcaption>" + esc(v.caption) + "</figcaption>" : "") + "</figure>";
       const images = (items, cols, ratio, caption, style) => '<div class="pp-gallery pp-gallery--' + (cols || 2) + (ratio ? " pp-gallery--crop" : "") + (style ? " pp-gallery--" + esc(style) : "") + '"' +
@@ -197,6 +197,28 @@
     }
 
     // Return to the exact spot in the exhibition when we came from it
+    // Looping clips (no sound): start them from here too, because some
+    // browsers ignore "autoplay" on videos added by script. If the browser
+    // still refuses (e.g. power saving), show the normal play controls.
+    document.querySelectorAll(".pp-video video[loop]").forEach(v => {
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      const go = () => v.play().catch(() => { v.controls = true; });
+      if (v.readyState >= 2) go(); else { v.addEventListener("canplay", go, { once: true }); v.load(); }
+    });
+    // Videos: if a video is asked to play but no data arrives (some browsers,
+    // Safari especially, can stall on the first try), reload it and play again.
+    document.querySelectorAll(".pp-video video[controls]").forEach(v => {
+      let retried = false;
+      v.addEventListener("play", () => {
+        setTimeout(() => {
+          if (!retried && !v.paused && v.readyState < 3 && v.currentTime === 0) {
+            retried = true;
+            v.load();
+            v.play().catch(() => {});
+          }
+        }, 1800);
+      });
+    });
     $("pp-back").addEventListener("click", (e) => {
       let fromSite = false;
       try { fromSite = document.referrer && new URL(document.referrer).pathname.replace(/[^/]*$/, "") === new URL("../", location.href).pathname; } catch (err) {}
