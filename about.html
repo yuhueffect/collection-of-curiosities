@@ -26,6 +26,8 @@
   <meta name="claude:search" content="The About page of Inés Poggio's portfolio A Collection of Curiosities: a hanging portrait on a painted sky, her story in large serif type, teaching, workshop and speaking photographs with figures, and a closing belief about creativity in a world shaped by AI.">
   <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <meta name="cc-title-key" content="about-title">
+  <script src="i18n.js"></script>
 </head>
 <body class="pp-body ab-body">
   <!--
@@ -34,26 +36,26 @@
     "Creativity is something we share") and the three figures come from her
     own reference layout. Photos live in assets/about/.
   -->
-  <a class="skip" href="#ab-main">Skip to the text</a>
+  <a class="skip" href="#ab-main" data-i18n="ab-skip">Skip to the text</a>
   <div class="room" aria-hidden="true"><div class="room__img pp-room"></div></div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="site-head">
     <a class="wordmark" href="index.html">Inés Poggio</a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html">Exhibition</a>
-      <a href="index.html#index">Project Index</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="#connect">Let's connect</a>
+      <a href="index.html" data-t>Exhibition</a>
+      <a href="index.html#index" data-t>Project Index</a>
+      <a href="about.html" aria-current="page" data-t>About</a>
+      <a href="#connect" data-t>Let's connect</a>
     </nav>
   </header>
 
   <main id="ab-main" class="pp">
     <section class="pp-hero ab-hero">
       <div class="pp-hero__text">
-        <p class="pp-hero__cat">About</p>
-        <h1 class="pp-hero__title">Hello, I'm&nbsp;Inés.</h1>
-        <p class="pp-hero__tag">A curious mind working somewhere between art, science, technology and human creativity.</p>
+        <p class="pp-hero__cat" data-t>About</p>
+        <h1 class="pp-hero__title" data-i18n="ab-title">Hello, I'm&nbsp;Inés.</h1>
+        <p class="pp-hero__tag" data-i18n="ab-tag">A curious mind working somewhere between art, science, technology and human creativity.</p>
       </div>
       <figure class="ab-portrait">
         <span class="pp-hero__thread" aria-hidden="true"></span>
@@ -63,17 +65,17 @@
 
     <div class="pp-sheet">
       <section class="pp-row">
-        <h2 class="pp-kicker">Always curious</h2>
+        <h2 class="pp-kicker" data-i18n="ab-curious">Always curious</h2>
         <div class="ab-text">
-          <p>I've never been particularly good at staying within one discipline. I studied environmental science and worked in engineering and sustainability. Then I decided to turn my life around and follow my passion: I did a master's in art direction and design. It was the best decision of my life. After that, I worked in agencies, and eventually found myself exploring the creative possibilities of emerging technologies.</p>
-          <p>Looking back, there is a common thread connecting all these experiences: curiosity about the world, a love of making things and a desire to explore how creativity can contribute to positive change.</p>
+          <p data-i18n="ab-p1">I've never been particularly good at staying within one discipline. I studied environmental science and worked in engineering and sustainability. Then I decided to turn my life around and follow my passion: I did a master's in art direction and design. It was the best decision of my life. After that, I worked in agencies, and eventually found myself exploring the creative possibilities of emerging technologies.</p>
+          <p data-i18n="ab-p2">Looking back, there is a common thread connecting all these experiences: curiosity about the world, a love of making things and a desire to explore how creativity can contribute to positive change.</p>
         </div>
       </section>
 
       <section class="pp-row">
-        <h2 class="pp-kicker">Making things</h2>
+        <h2 class="pp-kicker" data-i18n="ab-making">Making things</h2>
         <div class="ab-text">
-          <p>I love working with my hands as much as I love experimenting with technology. I enjoy making books, building interactive objects, playing with materials, creating visual metaphors and designing experiences that invite people to participate.</p>
+          <p data-i18n="ab-p3">I love working with my hands as much as I love experimenting with technology. I enjoy making books, building interactive objects, playing with materials, creating visual metaphors and designing experiences that invite people to participate.</p>
         </div>
       </section>
       <div class="pp-gallery pp-gallery--2 ab-pair">
@@ -82,38 +84,38 @@
       </div>
 
       <section class="pp-row">
-        <h2 class="pp-kicker">Work</h2>
+        <h2 class="pp-kicker" data-i18n="ab-work">Work</h2>
         <div class="ab-text">
-          <p>Over the past decade, I've worked across creative direction, design, innovation and education, including roles at BCG and Superside. Today, I work independently as an AI Creative Advisor, helping creative professionals and organisations find their own way through technological change. Through consulting processes, I have transformed creative teams, and I continue to do so.</p>
-          <p>Since 2022, I've introduced more than 3,000 creatives to generative AI. Through teaching, workshops, talks and creative experiments, I've had the opportunity to explore how people experience this transformation, what excites them, what concerns them and what they fear losing.</p>
+          <p data-i18n="ab-p4">Over the past decade, I've worked across creative direction, design, innovation and education, including roles at BCG and Superside. Today, I work independently as an AI Creative Advisor, helping creative professionals and organisations find their own way through technological change. Through consulting processes, I have transformed creative teams, and I continue to do so.</p>
+          <p data-i18n="ab-p5">Since 2022, I've introduced more than 3,000 creatives to generative AI. Through teaching, workshops, talks and creative experiments, I've had the opportunity to explore how people experience this transformation, what excites them, what concerns them and what they fear losing.</p>
         </div>
       </section>
 
       <section class="ab-share" aria-labelledby="ab-share-h">
-        <h2 class="ab-share__h" id="ab-share-h">Creativity is something we share.</h2>
+        <h2 class="ab-share__h" id="ab-share-h" data-i18n="ab-share">Creativity is something we share.</h2>
         <div class="ab-share__grid">
           <figure class="ab-stat">
             <img src="assets/about/classroom.webp" loading="lazy" alt="A full classroom seen from the back, students at laptops facing two projected screens">
             <figcaption>
-              <span class="pp-kicker">Teaching</span>
-              <span class="ab-stat__n">3,000+</span>
-              <span class="ab-stat__t">Creatives introduced to AI since 2022</span>
+              <span class="pp-kicker" data-i18n="ab-teaching">Teaching</span>
+              <span class="ab-stat__n" data-i18n="ab-n1">3,000+</span>
+              <span class="ab-stat__t" data-i18n="ab-t1">Creatives introduced to AI since 2022</span>
             </figcaption>
           </figure>
           <figure class="ab-stat">
             <img src="assets/about/teaching-screen.webp" loading="lazy" class="ab-pos-right" alt="Inés pointing at a large screen covered in a visual map of a workshop process">
             <figcaption>
-              <span class="pp-kicker">Hands-on workshops</span>
+              <span class="pp-kicker" data-i18n="ab-workshops">Hands-on workshops</span>
               <span class="ab-stat__n">500</span>
-              <span class="ab-stat__t">Learners per year</span>
+              <span class="ab-stat__t" data-i18n="ab-t2">Learners per year</span>
             </figcaption>
           </figure>
           <figure class="ab-stat">
             <img src="assets/about/directed-by-women.webp" loading="lazy" alt="A panel of speakers seated on stage under a large screen reading Directed by Women BCN MAD">
             <figcaption>
-              <span class="pp-kicker">Speaking</span>
+              <span class="pp-kicker" data-i18n="ab-speaking">Speaking</span>
               <span class="ab-stat__n">20+</span>
-              <span class="ab-stat__t">Talks and workshops per year</span>
+              <span class="ab-stat__t" data-i18n="ab-t3">Talks and workshops per year</span>
             </figcaption>
           </figure>
         </div>
@@ -124,35 +126,35 @@
       </figure>
 
       <section class="pp-row">
-        <h2 class="pp-kicker">Now</h2>
+        <h2 class="pp-kicker" data-i18n="ab-now">Now</h2>
         <div class="ab-text">
-          <p>These conversations have made me increasingly interested in the relationship between technological progress and human creativity.</p>
-          <p>I'm excited about what AI makes possible. At the same time, I believe we need to actively nurture our imagination, curiosity, individuality, critical thinking and ability to make things.</p>
-          <p class="ab-strong">My current work explores how we can do both.</p>
+          <p data-i18n="ab-p6">These conversations have made me increasingly interested in the relationship between technological progress and human creativity.</p>
+          <p data-i18n="ab-p7">I'm excited about what AI makes possible. At the same time, I believe we need to actively nurture our imagination, curiosity, individuality, critical thinking and ability to make things.</p>
+          <p class="ab-strong" data-i18n="ab-p8">My current work explores how we can do both.</p>
         </div>
       </section>
 
       <section class="pp-quote">
         <span class="pp-quote__thread" aria-hidden="true"></span>
-        <h2 class="pp-kicker">What I believe</h2>
+        <h2 class="pp-kicker" data-i18n="ab-believe">What I believe</h2>
         <blockquote>
-          <p>I believe creativity is something worth protecting, practising and sharing.</p>
-          <p class="ab-quote2">And I want to explore what that looks like in a world shaped by AI.</p>
+          <p data-i18n="ab-q1">I believe creativity is something worth protecting, practising and sharing.</p>
+          <p class="ab-quote2" data-i18n="ab-q2">And I want to explore what that looks like in a world shaped by AI.</p>
         </blockquote>
       </section>
 
       <section class="pp-row" id="connect">
-        <h2 class="pp-kicker">Let's connect</h2>
+        <h2 class="pp-kicker" data-i18n="connect-kicker">Let's connect</h2>
         <div class="ab-text">
-          <p class="ab-connect__h">Ideas are better shared.</p>
-          <p>Always curious to meet new people, exchange ideas and explore unexpected connections.</p>
+          <p class="ab-connect__h" data-i18n="connect-h">Ideas are better shared.</p>
+          <p data-i18n="connect-p">Always curious to meet new people, exchange ideas and explore unexpected connections.</p>
           <ul class="social"><li><a href="https://www.linkedin.com/in/inespoggio/" target="_blank" rel="noopener" aria-label="Inés Poggio on LinkedIn (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.6" y="10" width="2.2" height="7.5" fill="currentColor"/><circle cx="7.7" cy="7.2" r="1.35" fill="currentColor"/><path d="M11 10h2.1v1.1c.4-.7 1.3-1.3 2.6-1.3 2.2 0 2.9 1.4 2.9 3.4v4.3h-2.2v-3.9c0-1-.2-1.9-1.3-1.9s-1.9.8-1.9 2v3.8H11z" fill="currentColor"/></svg><span>LinkedIn</span></a></li><li><a href="https://www.instagram.com/ines_poggio/" target="_blank" rel="noopener" aria-label="Inés Poggio on Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg><span>Instagram</span></a></li></ul>
         </div>
       </section>
 
       <nav class="pp-next" aria-label="More">
-        <a class="pp-back" href="index.html">← Back to the exhibition</a>
-        <a class="pp-nextlink" href="index.html#index"><span class="pp-kicker">See every project</span><span class="pp-nextlink__title">Project Index →</span></a>
+        <a class="pp-back" href="index.html" data-t>← Back to the exhibition</a>
+        <a class="pp-nextlink" href="index.html#index"><span class="pp-kicker" data-i18n="ab-see">See every project</span><span class="pp-nextlink__title"><span data-t>Project Index</span> →</span></a>
       </nav>
     </div>
   </main>

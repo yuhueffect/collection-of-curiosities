@@ -425,3 +425,14 @@ body.leaving .room::before { content: ""; position: absolute; inset: 0; z-index:
 .social a:hover span { color: var(--cobalt); }
 .ab-pos-right { object-position: 78% 50%; }
 .ab-wide { max-width: 900px !important; }
+
+/* ---------- Language switch (EN / ES) ---------- */
+.lang { display: inline-flex; align-items: baseline; gap: 4px; margin-left: 8px; padding-left: 16px; border-left: 1px solid rgba(32,32,32,.25); }
+.lang button { font: inherit; color: inherit; background: none; border: 0; padding: 6px 0; cursor: pointer; opacity: .5; border-bottom: 1px solid transparent; letter-spacing: .03em; }
+.lang button[aria-pressed="true"] { opacity: 1; border-bottom-color: currentColor; cursor: default; }
+.lang button:hover { opacity: 1; }
+.lang__sep { opacity: .35; }
+@media (max-width: 720px) {
+  .nav { flex-wrap: wrap; row-gap: 0; }
+  .lang { margin-left: 0; padding-left: 12px; }
+}

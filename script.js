@@ -7,6 +7,7 @@
    ===================================================================== */
 (() => {
   "use strict";
+  const T = window.T || (s => s);
 
   /* ---- Feel: tweak these to make the whole room calmer or livelier ---- */
   const FEEL = {
@@ -49,16 +50,16 @@
       '<span class="upline" aria-hidden="true"></span>' +
       '<div class="drop">' +
         '<span class="thread" aria-hidden="true"></span>' +
-        '<a class="obj" href="' + esc(p.url) + '" aria-label="' + esc(p.title + " — " + p.category + ". Open project") + '">' +
+        '<a class="obj" href="' + esc(p.url) + '" aria-label="' + esc(p.title + " — " + p.category + ". " + T("Open project")) + '">' +
           '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.title) + '" ' +
           (i < 3 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" draggable="false">' +
         "</a>" +
         '<span class="label" aria-hidden="true">' +
-          '<span class="label__no">No. ' + pad(i + 1) + draft(p) + "</span>" +
+          '<span class="label__no">' + T("No.") + ' ' + pad(i + 1) + draft(p) + "</span>" +
           '<span class="label__title">' + esc(p.title) + "</span>" +
           (p.badge ? '<span class="badge">' + esc(p.badge) + "</span>" : "") +
           '<span class="label__cat">' + esc(p.category) + "</span>" +
-          '<span class="label__go"><span>View project</span><span>→</span></span>' +
+          '<span class="label__go"><span>' + T("View project") + '</span><span>→</span></span>' +
         "</span>" +
       "</div>";
     stage.appendChild(li);
